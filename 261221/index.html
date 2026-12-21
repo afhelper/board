@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#121212">
-  <title>9월 15일 YMSS 뉴시그</title>
+  <title>12월 22일 YMSS 뉴시그</title>
   <style>
     :root {
       --bg: #121212;
@@ -369,7 +369,7 @@
 <body>
   <main class="page">
     <header class="header">
-      <h1>9월 15일 YMSS 뉴시그</h1><span class="track-count">11곡</span>
+      <h1>12월 22일 YMSS 뉴시그</h1><span class="track-count">9곡</span>
     </header>
     <section class="track-list" id="trackList" aria-label="음원 목록"></section>
   </main>
@@ -408,17 +408,15 @@
 
   <script>
     const tracks = [
-      { price: '169000', title: 'Kiss remix', file: 'audio/169000_Kiss remix.m4a', duration: '0:43', note: '프리댄스' },
-      { price: '337700', title: '청신호', file: 'audio/337700_청신호.m4a', duration: '0:47', note: '(구)광상 청아 신호탄', link: 'https://vod.sooplive.com/player/152756879/catch' },
-      { price: '352000', title: 'Big Love', file: 'audio/352000_Big Love.mp3', duration: '0:45', note: '천이주 프리댄스' },
-      { price: '380000', title: 'U Make Me', file: 'audio/380000_U Make Me.m4a', duration: '0:46', note: '공 안던지는 오승환개(=Light it up), 웨이브는 안 어울림, 절도 있게', link: 'https://youtu.be/81j-DqUI3j4' },
-      { price: '430000', title: '초월', file: 'audio/430000_초월.m4a', duration: '0:49', note: '부채춤 범용' },
-      { price: '499900', title: 'Fighter', file: 'audio/499900_Fighter.mp3', duration: '0:46', note: '상한가+슈퍼세비지 매시업 리믹스 (음원 기준 15~30초 = 스텝 밟기, 뒷부분은 영상 참조)', link: 'https://vod.sooplive.com/player/175966273?change_second=21' },
-      { price: '505000', title: 'Moonlight', file: 'audio/505000_Moonlight.m4a', duration: '0:46', note: '프리댄스 범용' },
-      { price: '552200', title: 'Highest', file: 'audio/552200_Highest.m4a', duration: '0:44', note: '냥냥수주 프리댄스 (Lordly 리믹스)' },
-      { price: '555500', title: '슈퍼 복고댄스', file: 'audio/555500_슈퍼 복고댄스.mp3', duration: '0:36', note: '복고댄스 확장 버전', link: 'https://vod.sooplive.com/player/108624942' },
-      { price: '1220000', title: "Don't Let me down", file: 'audio/1220000_Dont Let me down.m4a', duration: '0:50', note: '레전드상한가+큰마르지엘라이 다른 리믹스' },
-      { price: '2099900', title: '폭풍', file: 'audio/2099900_폭풍.mp3', duration: '1:02', note: '민재 프리댄스' }
+      { price: "100200", title: "Shut The Gate", file: "audio/100200_Shut The Gate.m4a", duration: "0:37", note: "프리댄스(얼론 드랍)" },
+      { price: "112200", title: "KISS N TELL", file: "audio/112200_KISS N TELL.m4a", duration: "0:41", note: "카리나", link: "https://youtu.be/0qGNqMTzayc?t=54" },
+      { price: "231000", title: "Give Me Everything", file: "audio/231000_Give Me Everything.m4a", duration: "0:46", note: "프리댄스/핏불" },
+      { price: "280000", title: "널 지워야해", file: "audio/280000_널 지워야해.m4a", duration: "0:46", note: "프리댄스/창모" },
+      { price: "335000", title: "Snowy Night", file: "audio/335000_Snowy Night.m4a", duration: "0:50", note: "멜로디" },
+      { price: "364200", title: "Call You Mine", file: "audio/364200_Call You Mine.m4a", duration: "0:49", note: "(구)슈가개 퓨쳐바운스" },
+      { price: "364800", title: "에스프레소", file: "audio/364800_에스프레소.m4a", duration: "0:49", note: "프리댄스(체인투더리듬 다른리믹스)" },
+      { price: "1247400", title: "많이사랑해청아", file: "audio/1247400 많이사랑해청아.m4a", duration: "1:18", note: "청아" },
+      { price: null, title: "Golden Hour", file: "audio/Golden Hour.m4a", duration: "0:42", note: "" }
     ];
     const audio = document.querySelector('#audio');
     const list = document.querySelector('#trackList');
@@ -439,7 +437,7 @@
       <article class="track" data-index="${index}">
         <button class="play-button" type="button" aria-label="${track.title} 재생">${rowPlayIcon}</button>
         <div class="track-info">
-          <div class="title-row"><strong class="title">${track.title}</strong><span class="price">${Number(track.price).toLocaleString('ko-KR')}</span></div>
+          <div class="title-row"><strong class="title">${track.title}</strong><span class="price">${track.price === null ? '예정' : Number(track.price).toLocaleString('ko-KR')}</span></div>
           <p class="description">${track.note}</p>
           ${track.link ? `<a class="video-link" href="${track.link}">${videoIcon}<span>참고 영상 보기</span>${externalIcon}</a>` : ''}
         </div>
@@ -467,7 +465,7 @@
       const track = tracks[currentIndex];
       pendingSeekTime = startTime;
       audio.src = encodeURI(track.file);
-      nowTitle.textContent = `${Number(track.price).toLocaleString('ko-KR')} · ${track.title}`;
+      nowTitle.textContent = `${track.price === null ? '예정' : Number(track.price).toLocaleString('ko-KR')} · ${track.title}`;
       player.classList.add('visible');
       currentTime.textContent = '0:00'; totalTime.textContent = track.duration; seek.value = 0;
       if (autoplay) audio.play().catch(() => synchronizePlayer());
